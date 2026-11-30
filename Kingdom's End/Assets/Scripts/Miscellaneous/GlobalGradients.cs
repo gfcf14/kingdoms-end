@@ -18,7 +18,8 @@ public class GlobalGradients : MonoBehaviour {
   [SerializeField] public Tilemap detailTilemap;
   [SerializeField] public Tilemap buildingsBackTilemap;
   [SerializeField] public Tilemap buildingsFrontTilemap;
-  [SerializeField] public Tilemap overlaysTilemap;
+  [SerializeField] public Tilemap overlay1Tilemap;
+  [SerializeField] public Tilemap overlay2Tilemap;
 
   [NonSerialized] public Tilemap savePointTilemap;
   [NonSerialized] public Tilemap teleportPointTilemap;
@@ -189,7 +190,8 @@ public class GlobalGradients : MonoBehaviour {
         wallsTilemap.color = currentGradientColor;
         floorsTilemap.color = currentGradientColor;
         blendsTilemap.color = currentGradientColor;
-        overlaysTilemap.color = currentGradientColor;
+        overlay1Tilemap.color = currentGradientColor;
+        overlay2Tilemap.color = currentGradientColor;
 
         if (savePointTilemap != null) {
           savePointTilemap.color = currentGradientColor;
@@ -234,7 +236,8 @@ public class GlobalGradients : MonoBehaviour {
       wallsTilemap.color = resetColor;
       floorsTilemap.color = resetColor;
       blendsTilemap.color = resetColor;
-      overlaysTilemap.color = resetColor;
+      overlay1Tilemap.color = resetColor;
+      overlay2Tilemap.color = resetColor;
       detailTilemap.color = resetColor;
     }
   }
