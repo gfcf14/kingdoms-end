@@ -25,6 +25,7 @@ public class MainOverlay : MonoBehaviour {
     InGame.instance.globalGradients.detailTilemap = grid.transform.Find("Detail").GetComponent<Tilemap>();
     InGame.instance.globalGradients.buildingsBackTilemap = grid.transform.Find("Buildings - Back").GetComponent<Tilemap>();
     InGame.instance.globalGradients.buildingsFrontTilemap = grid.transform.Find("Buildings - Front").GetComponent<Tilemap>();
+    // TODO: this usage will have to split in two due to some fortresses needing more than one overlay
     InGame.instance.globalGradients.overlaysTilemap = grid.transform.Find("Overlays").GetComponent<Tilemap>();
 
     InGame.instance.globalGradients.canUpdateGradients = true;
