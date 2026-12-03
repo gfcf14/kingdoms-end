@@ -42,7 +42,7 @@ public class ActionCanvas : MonoBehaviour {
       SetComponents();
     }
 
-    textComponent.text = action.ToUpper();
+    textComponent.text = Helpers.GetActionText(action);
     anim.Play(action);
   }
 

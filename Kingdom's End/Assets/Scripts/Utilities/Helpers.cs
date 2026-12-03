@@ -814,4 +814,12 @@ public class Helpers {
     anim.enabled = previousEnabled;
     callback?.Invoke();
   }
+
+  public static string GetActionText(string action) {
+    return action switch {
+        "downstairs"  => "GO DOWN",
+        "upstairs"    => "GO UP",
+        _             => action.ToUpper()
+    };
+  }
 }
