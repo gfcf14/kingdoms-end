@@ -113,6 +113,7 @@ public class MainOverlay : MonoBehaviour {
   public void FinishFlashFadeIn() {
     anim.speed = 0;
     anim.enabled = false;
+    Hero.instance.PerformFlipAfterPortalTransition();
   }
 
   public void PlaySoundtrack() {

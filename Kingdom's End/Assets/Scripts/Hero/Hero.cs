@@ -130,6 +130,7 @@ public class Hero : MonoBehaviour {
   public string NPCnearbyAction;
   [SerializeField] public string collisionDirection = "";
   [SerializeField] public string blockedDirection = "";
+  [SerializeField] public string flipToPosition = "";
   public bool hurtFromBehind = false;
   public bool isCollidingWithCeiling = false;
 
@@ -1222,6 +1223,10 @@ public class Hero : MonoBehaviour {
                   InGame.instance.globalGradients.area = "underground";
                   TransportViaPortal(interactingPortal.transportLocation);
                 }
+
+                if (interactingPortal.forceDirection != "") {
+                  flipToPosition = interactingPortal.forceDirection;
+                }
               } else if (nearbyInteractableObject.tag == "Interactable") {
                 if (nearbyInteractableObject.name.Contains("Sign")) {
                   ReadSign();
@@ -1321,6 +1326,17 @@ public class Hero : MonoBehaviour {
     //   });
     // }
 
+  }
+
+  public void PerformFlipAfterPortalTransition() {
+    if (flipToPosition != "") {
+      if ((flipToPosition == "right" && isFacingLeft) || (flipToPosition == "left" && !isFacingLeft)) {
+        isFacingLeft = !isFacingLeft;
+        FlipPlayer();
+      }
+
+      flipToPosition = "";
+    }
   }
   
   public void DeathCheck(Action AliveAction = null, Action DeadAction = null) {
@@ -1460,7 +1476,7 @@ public class Hero : MonoBehaviour {
   }
 
   public void FlipPlayer(bool hasBeenHurt = false) {
-    if (hasBeenHurt && isFacingLeft) {
+    if (flipToPosition == "right" || (hasBeenHurt && isFacingLeft)) {
       transform.localScale = Vector3.one;
     } else {
       transform.localScale = new Vector3(-1, 1, 1);
