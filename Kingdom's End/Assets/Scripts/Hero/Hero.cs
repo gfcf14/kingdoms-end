@@ -1217,6 +1217,7 @@ public class Hero : MonoBehaviour {
               if (nearbyInteractableObject.tag == "Portal") {
                 Portal interactingPortal = nearbyInteractableObject.GetComponent<Portal>();
 
+                // defines transitions by type
                 if (interactingPortal.portalType == "cave") {
                   Helpers.ChangeScene(interactingPortal.scene, interactingPortal.transportLocation, interactingPortal.cameraPosition);
                 } else {
@@ -1224,6 +1225,13 @@ public class Hero : MonoBehaviour {
                   TransportViaPortal(interactingPortal.transportLocation);
                 }
 
+                // defines sound play by type
+                string portalSound = Helpers.GetPortalSound(interactingPortal.portalType);
+                if (portalSound != "") {
+                  InGame.instance.PlaySound(Helpers.GetOrException(Sounds.portalSounds, portalSound), transform.position);
+                }
+
+                // defines player direction
                 if (interactingPortal.forceDirection != "") {
                   flipToPosition = interactingPortal.forceDirection;
                 }

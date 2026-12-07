@@ -336,4 +336,9 @@ public class Sounds {
     {"lightning", Resources.Load<AudioClip>("SFX/items/equip/lightning")},
     {"water", Resources.Load<AudioClip>("SFX/items/equip/water")}
   };
+
+  public static Dictionary<string, AudioClip> portalSounds = new() {
+    {"entrance", Resources.Load<AudioClip>("SFX/portal/door")},
+    {"stairs", Resources.Load<AudioClip>("SFX/portal/stairs")}
+  };
 }

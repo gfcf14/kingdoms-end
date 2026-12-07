@@ -822,4 +822,12 @@ public class Helpers {
         _             => action.ToUpper()
     };
   }
+
+  public static string GetPortalSound(string portalType) {
+    if (portalType == "") return "";
+
+    if (portalType.Contains("stairs")) return "stairs";
+    
+    return portalType;
+  }
 }

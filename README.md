@@ -111,6 +111,9 @@ Below are links of the sound effects I use for the game. Note that the ORIGINAL 
 | menu/use                            | https://pixabay.com/sound-effects/084373-heal-36672/                                                        |
 | notifications/levelup               | ORIGINAL                                                                                                    |
 | poison/basic                        | https://pixabay.com/sound-effects/water-drop-6707/                                                          |
+| portal/door                         | https://pixabay.com/sound-effects/film-special-effects-wooden-door-open-551275/                             |
+|                                     | https://pixabay.com/sound-effects/household-door-open-close-45475/                                          |
+| portal/stairs                       | https://pixabay.com/sound-effects/running-14658/                                                            |
 | running/bedrock/1                   | https://pixabay.com/sound-effects/sand-walk-106366/                                                         |
 | running/bedrock/2                   | https://pixabay.com/sound-effects/sand-walk-106366/                                                         |
 | running/bedrock/3                   | https://pixabay.com/sound-effects/sand-walk-106366/                                                         |
