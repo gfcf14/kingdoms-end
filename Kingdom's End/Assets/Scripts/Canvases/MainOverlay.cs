@@ -114,7 +114,6 @@ public class MainOverlay : MonoBehaviour {
     anim.speed = 0;
     anim.enabled = false;
     Hero.instance.PerformFlipAfterPortalTransition();
-    // TODO: consider adding a sound play here for actions that may require it (e.g. going up/down stairs, opening/closing doors)
   }
 
   public void PlaySoundtrack() {
