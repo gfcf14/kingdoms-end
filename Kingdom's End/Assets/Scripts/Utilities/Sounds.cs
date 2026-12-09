@@ -236,6 +236,7 @@ public class Sounds {
   public static AudioClip bewitchSound = Resources.Load<AudioClip>("SFX/hitting/recharge/recharge-1") as AudioClip;
   public static AudioClip iceblockSound = Resources.Load<AudioClip>("SFX/weapons/bow/ice") as AudioClip;
   public static AudioClip iceCrackSound = Resources.Load<AudioClip>("SFX/hitting/shake/ice-crack") as AudioClip;
+  public static AudioClip curtainTearSound = Resources.Load<AudioClip>("SFX/hitting/cloth-rip") as AudioClip;
 
   public static Dictionary<string, AudioClip> specificConsumableSounds = new() {
     {"medicine", Resources.Load<AudioClip>("SFX/items/medicine")},
