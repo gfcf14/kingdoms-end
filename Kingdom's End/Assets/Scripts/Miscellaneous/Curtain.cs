@@ -1,25 +1,39 @@
+using System;
 using UnityEngine;
 
 public class Curtain : MonoBehaviour
 {
   [SerializeField] public GameObject wholeState;
   [SerializeField] public GameObject tornState;
+  [SerializeField] public GameObject room;
+  [NonSerialized] public PolygonCollider2D roomCollider;
+  [NonSerialized] public Conditional condition;
   public Animator anim;
   
   void Start() {
     anim = GetComponent<Animator>();
+    condition = GetComponent<Conditional>();
+    roomCollider = room.GetComponent<PolygonCollider2D>();
 
-    // TODO: come up with a Condition script to attach to each element who would show conditionally
-    //       to determine if the curtains should show whole or torn
+    if (condition.conditionMet) {
+      ExpandRoom();
+      DisplayTornState();
+    }
   }
   void Update() {}
 
   public void OnTriggerEnter2D(Collider2D col) {
     if (col.gameObject.CompareTag("Weapon")) {
-      // TODO: come up with a Condition script to attach to each element who would show conditionally
-      //       to then allow the hit based on a condition
-      anim.Play("curtain-tearing");
+      if (!condition.conditionMet) {
+        anim.Play("curtain-tearing");
+
+      }
     }
+  }
+
+  public void ExpandRoom() {
+    roomCollider.points = Constants.expandedKingRoomPoints;
+    roomCollider.offset = Vector2.zero;
   }
 
   public void DisplayTornState() {
@@ -32,11 +46,8 @@ public class Curtain : MonoBehaviour
   }
 
   public void FinishTear() {
-    // TODO: perform the following:
-    // - remove Curtain collider if possible
-    // - capture the King's Bedroom room beforehand to modify its dimensions (should not show the part after the curtain before tearing)
-    // - set up the condition
-
+    // TODO: add modification to gamedata condition here
+    ExpandRoom();
     DisplayTornState();
   }
 }

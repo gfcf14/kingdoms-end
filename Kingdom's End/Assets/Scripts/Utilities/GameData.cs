@@ -57,4 +57,22 @@ public class GameData {
       new Item("mid-potion", 7)
     }}
   };
+
+  public static Dictionary<string, List<string>> conditionsList = new() {
+    {"calderas", new List<string>()},
+    {"desert", new List<string>()},
+    {"forest", new List<string>()},
+    {"glaciers", new List<string>()},
+    {"hellscape", new List<string>()},
+    {"meadows", new List<string>()},
+    {"meadows-fortress", new List<string>()},
+    {"mountains", new List<string>()},
+    {"oceans", new List<string>()},
+    {"ruins", new List<string>()},
+    {"seaside", new List<string>()},
+    {"skyway", new List<string>()},
+    {"swamps", new List<string>()},
+    {"underground", new List<string>()},
+    {"wasteland", new List<string>()}
+  };
 }

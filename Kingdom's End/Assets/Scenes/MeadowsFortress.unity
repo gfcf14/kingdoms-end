@@ -83340,7 +83340,7 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 16, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -83354,8 +83354,8 @@ PolygonCollider2D:
     m_Paths:
     - - {x: 0, y: 0}
       - {x: 0, y: -9}
-      - {x: 48, y: -9}
-      - {x: 48, y: 0}
+      - {x: 32, y: -9}
+      - {x: 32, y: 0}
   m_UseDelaunayMesh: 1
 --- !u!114 &669285825
 MonoBehaviour:
@@ -83553,6 +83553,7 @@ GameObject:
   - component: {fileID: 678070137}
   - component: {fileID: 678070139}
   - component: {fileID: 678070140}
+  - component: {fileID: 678070141}
   m_Layer: 0
   m_Name: Curtain
   m_TagString: Untagged
@@ -83613,6 +83614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Curtain
   wholeState: {fileID: 1893794959}
   tornState: {fileID: 8347294}
+  room: {fileID: 669285822}
   anim: {fileID: 0}
 --- !u!61 &678070140
 BoxCollider2D:
@@ -83660,6 +83662,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 5}
   m_EdgeRadius: 0
+--- !u!114 &678070141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678070136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48d30a8c3b8ab88449b9ff4262df9996, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Conditional
+  conditionCode: A
+  hasMultipleStates: 1
 --- !u!114 &678514253
 MonoBehaviour:
   m_ObjectHideFlags: 0

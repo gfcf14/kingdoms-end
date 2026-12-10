@@ -45,6 +45,7 @@ Below are links of the sound effects I use for the game. Note that the ORIGINAL 
 | falling/character/on-wetland        | https://pixabay.com/sound-effects/jumpintopuddle-96895/                                                     |
 | gameover/game-over                  | ORIGINAL                                                                                                    |
 | hitting/block/basic                 | https://pixabay.com/sound-effects/swords-collide-230574/                                                    |
+| hitting/cloth-rip                   | https://pixabay.com/sound-effects/household-cloth-rippingwav-14481/                                         |
 | hitting/critical/arrow              | https://pixabay.com/sound-effects/arrow-impact-87260/                                                       |
 | hitting/critical/blunt              | https://pixabay.com/sound-effects/punch-140236/                                                             |
 | hitting/critical/kick               | https://pixabay.com/sound-effects/punch-2-123106/                                                           |

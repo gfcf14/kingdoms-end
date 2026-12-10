@@ -414,11 +414,18 @@ public class Constants {
   public static int sparkleRelativeMin = 500;
   public static int sparkleRelativeMax = 601;
 
-  public static Vector2 frozenSpriteOffset = new Vector2(0, 1.17f);
+  public static Vector2 frozenSpriteOffset = new(0, 1.17f);
 
-  public static Vector2[] fragmentPositions = { new Vector2(-fragmentOffset, fragmentOffset), new Vector2(0, fragmentOffset), new Vector2(fragmentOffset, fragmentOffset),
-                                                new Vector2(-fragmentOffset, 0),              new Vector2(0, 0),              new Vector2(fragmentOffset, 0),
-                                                new Vector2(-fragmentOffset, -fragmentOffset), new Vector2(0, -fragmentOffset), new Vector2(fragmentOffset, -fragmentOffset)};
+  public static Vector2[] fragmentPositions = { new(-fragmentOffset, fragmentOffset), new(0, fragmentOffset), new(fragmentOffset, fragmentOffset),
+                                                new(-fragmentOffset, 0),              new(0, 0),              new(fragmentOffset, 0),
+                                                new(-fragmentOffset, -fragmentOffset), new(0, -fragmentOffset), new(fragmentOffset, -fragmentOffset)};
 
-  public static ThrowableSpecs bounceSpecs = new ThrowableSpecs() {hDisplacement = 0.2f, initialRotationValues = new ValuePair(0, 45), maxHeight = 0.5f, rotationFactor = 4, speed = 4f, steepness = 1.25f};
+  public static ThrowableSpecs bounceSpecs = new() {hDisplacement = 0.2f, initialRotationValues = new ValuePair(0, 45), maxHeight = 0.5f, rotationFactor = 4, speed = 4f, steepness = 1.25f};
+
+  public static Vector2[] expandedKingRoomPoints = {
+    new(0, 0),
+    new(0, -9),
+    new(48, -9),
+    new(48, 0),
+  };
 }
