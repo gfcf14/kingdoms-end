@@ -3434,6 +3434,7 @@ public class Objects
     {"glaciers", "snow"},
     {"hellscape", "bedrock"},
     {"meadows", "grass"},
+    {"meadows-fortress", "grass"},
     {"mountains", "bentgrass"},
     {"oceans", "sand"},
     {"ruins", "sand"},
@@ -3442,23 +3443,6 @@ public class Objects
     {"swamps", "wetland"},
     {"underground", "gravel"},
     {"wasteland", "bedrock"}
-  };
-
-  public static Dictionary<string, string> areaToScene = new() {
-    {"calderas", "Calderas"},
-    {"desert", "Desert"},
-    {"forest", "Forest"},
-    {"glaciers", "Glaciers"},
-    {"hellscape", "Hellscape"},
-    {"meadows", "Meadows"},
-    {"mountains", "Mountains"},
-    {"oceans", "Oceans"},
-    {"ruins", "Ruins"},
-    {"seaside", "Seaside"},
-    {"skyway", "Skyway"},
-    {"swamps", "Swamps"},
-    {"underground", "Underground"},
-    {"wasteland", "Wasteland"}
   };
 
   public static Dictionary<string, ZoneSpecs> zoneSpecs = new() {

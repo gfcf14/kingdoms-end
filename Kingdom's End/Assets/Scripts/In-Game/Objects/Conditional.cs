@@ -17,6 +17,17 @@ public class Conditional : MonoBehaviour {
       }
     }
   }
+
+  public bool ConditionIsMet() {
+    return conditionMet;
+  }
+
+  // TODO: this one implies conditions are always false and can only be set to true. Consider if any cases allow the opposite
+  public void SetCondition() {
+    List<string> conditionList = Helpers.GetOrException(GameData.conditionsList, GameData.area);
+    conditionList.Add(conditionCode);
+    conditionMet = true;
+  }
   void Start() {}
 
   void Update() {}

@@ -46,7 +46,7 @@ public class Curtain : MonoBehaviour
   }
 
   public void FinishTear() {
-    // TODO: add modification to gamedata condition here
+    condition.SetCondition();
     ExpandRoom();
     DisplayTornState();
   }

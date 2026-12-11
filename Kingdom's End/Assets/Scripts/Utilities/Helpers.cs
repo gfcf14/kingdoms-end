@@ -640,23 +640,23 @@ public class Helpers {
     // temporarily stores old area for use with transition
     string areaBeforeSceneChange = GameData.area;
 
-    SceneManager.LoadScene(scene);
+    SceneManager.LoadScene(GetSceneNameFromArea(scene));
 
     // Forces player position change when coming into/leaving underground
-    if (scene == "Underground") {
-      Hero.instance.transform.position = position;
-    } else if (Capitalize(areaBeforeSceneChange) == "Underground") {
+    if (areaBeforeSceneChange == "underground") {
       string roomGroup = Hero.instance.currentRoom.transform.parent.name;
 
       if (!roomGroup.Contains("Intersections")) {
         Hero.instance.transform.position = position;
       }
+    } else {
+      Hero.instance.transform.position = position;
     }
 
     InGame.instance.actionCanvas.SetActive(false);
     Hero.instance.gameObject.transform.Find("ProximityCheck").gameObject.SetActive(false);
-    GameData.area = scene.ToLower();
-    SetZoneByArea(scene.ToLower());
+    GameData.area = scene;
+    SetZoneByArea(scene);
   }
 
   public static void DestroyGameSingletons() {
@@ -825,9 +825,31 @@ public class Helpers {
 
   public static string GetPortalSound(string portalType) {
     if (portalType == "") return "";
+    if (portalType == "gate") return "";
 
     if (portalType.Contains("stairs")) return "stairs";
     
     return portalType;
+  }
+
+  public static string GetSceneNameFromArea(string area) {
+    return area switch {
+      "calderas"         => "Calderas",
+      "desert"           => "Desert",
+      "forest"           => "Forest",
+      "glaciers"         => "Glaciers",
+      "hellscape"        => "Hellscape",
+      "meadows"          => "Meadows",
+      "meadows-fortress" => "MeadowsFortress",
+      "mountains"        => "Mountains",
+      "oceans"           => "Oceans",
+      "ruins"            => "Ruins",
+      "seaside"          => "Seaside",
+      "skyway"           => "Skyway",
+      "swamps"           => "Swamps",
+      "underground"      => "Underground",
+      "wasteland"        => "Wasteland",
+      _                  => area
+    };
   }
 }

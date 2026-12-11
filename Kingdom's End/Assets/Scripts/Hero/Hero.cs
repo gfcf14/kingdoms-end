@@ -1218,7 +1218,7 @@ public class Hero : MonoBehaviour {
                 Portal interactingPortal = nearbyInteractableObject.GetComponent<Portal>();
 
                 // defines transitions by type
-                if (interactingPortal.portalType == "cave") {
+                if (interactingPortal.portalType == "cave" || interactingPortal.portalType == "gate") {
                   Helpers.ChangeScene(interactingPortal.scene, interactingPortal.transportLocation, interactingPortal.cameraPosition);
                 } else {
                   InGame.instance.globalGradients.area = "underground";

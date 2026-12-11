@@ -194,6 +194,7 @@ public class Constants {
   public static string[] recalculatableItemKeys = {"berries", "high-food", "high-money", "low-bracelets", "low-food", "low-money", "low-pendants", "low-potions", "mid-food", "mid-money", "mid-potions", "seafood", "sea-glass"};
   public static string[] moneyItemKeys = {"money-20", "money-50", "money-100", "money-200", "money-500", "money-1000", "money-2000"};
   public static string[] rotateDirections = {"west", "east"};
+  public static string[] fortressAreas = {"meadows-fortress"};
 
   public static string[] nonGradientAreas = {"hellscape", "skyway", "underground"};
 

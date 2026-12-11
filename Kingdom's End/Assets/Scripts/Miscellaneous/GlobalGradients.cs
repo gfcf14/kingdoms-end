@@ -133,6 +133,10 @@ public class GlobalGradients : MonoBehaviour {
           {"sky", meadowsSkyGradient}, {"ground", meadowsGroundGradient}, {"buildings", meadowsBuildingsGradient}
         }
       },
+      {"meadows-fortress", new() {
+          {"sky", meadowsSkyGradient}, {"ground", meadowsGroundGradient}, {"buildings", meadowsBuildingsGradient}
+        }
+      },
       {"mountains", new() {
           {"sky", mountainsSkyGradient}, {"ground", mountainsGroundGradient}, {"buildings", mountainsBuildingsGradient}
         }
@@ -173,11 +177,11 @@ public class GlobalGradients : MonoBehaviour {
       percentage = Mathf.Clamp01(percentage);
       currentGradientPercentage = percentage;
 
-      if (shouldPaintOutsideArea  && !Helpers.IsValueInArray(Constants.nonGradientAreas, area)) {
+      if (shouldPaintOutsideArea  && (!Helpers.IsValueInArray(Constants.nonGradientAreas, area) || Helpers.IsValueInArray(Constants.fortressAreas, area))) {
         skyTilemap.color = Helpers.GetOrException(Helpers.GetOrException(areaGradients, area), "sky").Evaluate(percentage);
       }
 
-      if (!isIndoors && shouldPaintOutsideArea && !Helpers.IsValueInArray(Constants.nonGradientAreas, area)) {
+      if (!isIndoors && shouldPaintOutsideArea && !Helpers.IsValueInArray(Constants.nonGradientAreas, area) && !Helpers.IsValueInArray(Constants.fortressAreas, area)) {
         cloudsTilemap.color = cloudsGradient.Evaluate(percentage);
 
         Color currentGradientColor = Helpers.GetOrException(Helpers.GetOrException(areaGradients, area), "ground").Evaluate(percentage);

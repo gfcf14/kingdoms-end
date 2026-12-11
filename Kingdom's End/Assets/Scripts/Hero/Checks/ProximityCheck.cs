@@ -62,6 +62,8 @@ public class ProximityCheck : MonoBehaviour {
 
         if (portalType == "cave") {
           action = GameData.area == "underground" ? "exit" : "enter";
+        } else if (portalType == "gate") {
+          action = GameData.area == "meadows-fortress" ? "exit" : "enter";
         }
 
         SetObjectAction(action);
