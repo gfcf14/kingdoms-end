@@ -177,11 +177,13 @@ public class GlobalGradients : MonoBehaviour {
       percentage = Mathf.Clamp01(percentage);
       currentGradientPercentage = percentage;
 
-      if (shouldPaintOutsideArea  && (!Helpers.IsValueInArray(Constants.nonGradientAreas, area) || Helpers.IsValueInArray(Constants.fortressAreas, area))) {
+      // paint the sky if it is an intersection in an area that doesn't get painted, or if it is in a fortress area
+      if ((shouldPaintOutsideArea  && (!Helpers.IsValueInArray(Constants.nonGradientAreas, area))) || Helpers.IsValueInArray(Constants.fortressAreas, area)) {
         skyTilemap.color = Helpers.GetOrException(Helpers.GetOrException(areaGradients, area), "sky").Evaluate(percentage);
       }
 
-      if (!isIndoors && shouldPaintOutsideArea && !Helpers.IsValueInArray(Constants.nonGradientAreas, area) && !Helpers.IsValueInArray(Constants.fortressAreas, area)) {
+      // paint everything else if it isn't indoors or an intersection in an area that doesn't get painted, or if it isn't a fortress area
+      if ((!isIndoors && shouldPaintOutsideArea && !Helpers.IsValueInArray(Constants.nonGradientAreas, area)) && !Helpers.IsValueInArray(Constants.fortressAreas, area)) {
         cloudsTilemap.color = cloudsGradient.Evaluate(percentage);
 
         Color currentGradientColor = Helpers.GetOrException(Helpers.GetOrException(areaGradients, area), "ground").Evaluate(percentage);
