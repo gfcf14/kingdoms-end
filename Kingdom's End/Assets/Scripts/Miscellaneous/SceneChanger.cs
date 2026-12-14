@@ -13,7 +13,7 @@ public class SceneChanger : MonoBehaviour {
       DataManager.instance.anchorIndex = anchorIndex;
 
       Hero.instance.body.linearVelocity = Vector2.zero;
-      Helpers.ChangeScene(scene, Vector2.zero, newCameraPosition);
+      Helpers.ChangeScene(scene, Hero.instance.transform.position, newCameraPosition);
     }
   }
 }
