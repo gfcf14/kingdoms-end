@@ -215,7 +215,7 @@ public class Sounds {
     }}
   };
 
-  // TODO: modify these as soon as more sounds are added
+  // fortress areas should not have ambushes
   public static Dictionary<string, AudioClip> ambushFloorSounds = new() {
     {"calderas", Resources.Load<AudioClip>("SFX/falling/character/on-gravel")},
     {"desert", Resources.Load<AudioClip>("SFX/falling/character/on-sand")},

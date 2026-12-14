@@ -141,6 +141,7 @@ public class Sprites {
 
   public static Sprite[] areaAmbushSprites = Resources.LoadAll<Sprite>("Tilemaps/miscellaneous/ambush");
 
+  // fortress areas should not have ambushes
   public static Dictionary<string, Sprite> ambushInitialSprites = new() {
     {"calderas", areaAmbushSprites[4]},
     {"desert", areaAmbushSprites[8]},

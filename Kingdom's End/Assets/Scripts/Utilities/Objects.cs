@@ -3434,7 +3434,7 @@ public class Objects
     {"glaciers", "snow"},
     {"hellscape", "bedrock"},
     {"meadows", "grass"},
-    {"meadows-fortress", "grass"},
+    {"meadows-fortress", "tile"},
     {"mountains", "bentgrass"},
     {"oceans", "sand"},
     {"ruins", "sand"},
