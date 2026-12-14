@@ -34,6 +34,7 @@ public class Curtain : MonoBehaviour
   public void ExpandRoom() {
     roomCollider.points = Constants.expandedKingRoomPoints;
     roomCollider.offset = Vector2.zero;
+    room.GetComponent<RoomTrigger>().InvalidateVirtualCameraConfinerCache();
   }
 
   public void DisplayTornState() {

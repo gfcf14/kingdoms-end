@@ -60,6 +60,10 @@ public class RoomTrigger : MonoBehaviour {
     virtualCam.SetActive(true);
   }
 
+  public void InvalidateVirtualCameraConfinerCache() {
+    virtualCam.GetComponent<CinemachineConfiner2D>().InvalidateBoundingShapeCache();
+  }
+
   // Only destroy enemies if not frozen (since player temporarily removes its physics)
   private void OnTriggerExit2D(Collider2D col) {
     if (col.CompareTag("RoomTraverser")) {
