@@ -137,7 +137,8 @@ public class Sprites {
 
   public static Sprite[] bombSprites = Resources.LoadAll<Sprite>("Spritesheets/bomb");
 
-  public static Sprite[] areaSprites = Resources.LoadAll<Sprite>("Spritesheets/areas");
+  public static Sprite[] areaSprites = Resources.LoadAll<Sprite>("Spritesheets/areas/areas");
+  public static Sprite[] fortressSprites = Resources.LoadAll<Sprite>("Spritesheets/areas/fortresses");
 
   public static Sprite[] areaAmbushSprites = Resources.LoadAll<Sprite>("Tilemaps/miscellaneous/ambush");
 
@@ -382,7 +383,6 @@ public class Sprites {
     }}
   };
 
-  // TODO: update these with the actual image directories once they're done
   public static Dictionary<string, Sprite> areaImages = new() {
     {"calderas", areaSprites[4]},
     {"desert", areaSprites[8]},
@@ -390,6 +390,7 @@ public class Sprites {
     {"glaciers", areaSprites[5]},
     {"hellscape", areaSprites[12]},
     {"meadows", areaSprites[0]},
+    {"meadows-fortress", fortressSprites[0]},
     {"mountains", areaSprites[3]},
     {"oceans", areaSprites[7]},
     {"ruins", areaSprites[9]},
