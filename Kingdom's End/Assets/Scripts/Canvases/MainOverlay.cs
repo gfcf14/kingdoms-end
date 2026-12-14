@@ -111,6 +111,9 @@ public class MainOverlay : MonoBehaviour {
   }
 
   public void FinishFlashFadeIn() {
+    // forces an opacity of 0 into the overlay's image in case this function runs before the animation finishes
+    areaImage.color = new Color(areaImage.color.r, areaImage.color.g, areaImage.color.b, 0f);
+
     anim.speed = 0;
     anim.enabled = false;
     Hero.instance.PerformFlipAfterPortalTransition();
