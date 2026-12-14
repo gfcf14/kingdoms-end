@@ -254,17 +254,6 @@ public class InGame : MonoBehaviour {
     droppableScript.gameObject.AddComponent<Flicker>().enabled = false;
   }
 
-  public string GetGroundMaterial(string tileName) {
-    if (tileName == "" || tileName == null) {
-      return null;
-    }
-
-    // gets the material given that tilebase name convension is "tiles-material_number"
-    string material = tileName.Split('_')[0].Split('-')[1];
-
-    return Helpers.GetMaterial(material, tileName);
-  }
-
   public bool IsInRoom(string roomName) {
     return roomName == Hero.instance.currentRoom.name;
   }
