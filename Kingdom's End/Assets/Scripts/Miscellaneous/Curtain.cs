@@ -24,10 +24,13 @@ public class Curtain : MonoBehaviour
 
   public void OnTriggerEnter2D(Collider2D col) {
     if (col.gameObject.CompareTag("Weapon")) {
-      if (!condition.conditionMet) {
-        anim.Play("curtain-tearing");
+      // TODO: remove this condition once the game is ready to release
+      #if UNITY_EDITOR
+        if (!condition.conditionMet) {
+          anim.Play("curtain-tearing");
 
-      }
+        }
+      #endif
     }
   }
 
