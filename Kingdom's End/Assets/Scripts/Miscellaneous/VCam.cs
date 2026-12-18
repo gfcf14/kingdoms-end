@@ -42,13 +42,7 @@ public class VCam : MonoBehaviour
       bool hasSunDrop = Hero.instance.relicItems.Any(relicItem => relicItem.key == "sundrop");
 
       if (hasSunDrop) {
-        GameObject[] allDarknesses = GameObject.FindGameObjectsWithTag("Darkness");
-
-        foreach (GameObject currDarkness in allDarknesses) {
-          if (currDarkness.activeSelf) {
-            currDarkness.SetActive(false);
-          }
-        }
+        Hero.DisableUndergroundLighting();
       }
   }
   public void RemoveOwnedRelics() {

@@ -43,6 +43,10 @@ public class Hero : MonoBehaviour {
   public Animator anim;
   private SpriteRenderer heroRenderer;
   private AudioSource audioSource;
+  private static readonly int heroLightCutoutEnabledId = Shader.PropertyToID("_HeroLightCutoutEnabled");
+  private static readonly int heroLightWorldCenterId = Shader.PropertyToID("_HeroLightWorldCenter");
+  private static readonly int heroLightWorldAxisXId = Shader.PropertyToID("_HeroLightWorldAxisX");
+  private static readonly int heroLightWorldAxisYId = Shader.PropertyToID("_HeroLightWorldAxisY");
 
   public float heroHeight;
   public float heroWidth;
@@ -320,7 +324,6 @@ public class Hero : MonoBehaviour {
     airEdgeCheckScript = airEdgeCheck.GetComponent<AirEdgeCheck>();
     proximityCheckScript = transform.Find("ProximityCheck").GetComponent<ProximityCheck>();
     projectileCheckScript = transform.Find("ProjectileCheck").GetComponent<ProjectileCheck>();
-
     // currentWeapon = weapons[weaponIndex % weapons.Length];
 
     heroHeight = heroRenderer.bounds.size.y;
@@ -497,13 +500,7 @@ public class Hero : MonoBehaviour {
         undergroundLight.SetActive(true);
         undergroundLight.transform.localScale = new Vector2(6, 6);
       } else if (relicKey == "sundrop") {
-        GameObject[] allDarknesses = GameObject.FindGameObjectsWithTag("Darkness");
-
-        foreach (GameObject currDarkness in allDarknesses) {
-          if (currDarkness.activeSelf) {
-            currDarkness.SetActive(false);
-          }
-        }
+        DisableUndergroundLighting();
       }
     }
   }
@@ -1356,6 +1353,8 @@ public class Hero : MonoBehaviour {
     }
   }
   void LateUpdate() {
+    UpdateCaveLightGradientCutout();
+
     if (effectPoisoned > 0) {
       float currentTime = Time.time * 1000;
       float nextPoisonAttackTime = poisonTime + (poisonAttackInterval * poisonAttackCounter);
@@ -1374,6 +1373,44 @@ public class Hero : MonoBehaviour {
         heroRenderer.color = Helpers.GetOrException(Colors.statusColors, "poisoned");
 
         poisonAttackCounter++;
+      }
+    }
+  }
+
+  private void UpdateCaveLightGradientCutout() {
+    GameObject? darkness = GameObject.FindWithTag("Darkness");
+    SpriteRenderer? darknessRenderer = darkness != null ? darkness.GetComponent<SpriteRenderer>() : null;
+    SpriteMask? lightMask = undergroundLight != null && undergroundLight.activeInHierarchy
+      ? undergroundLight.GetComponent<SpriteMask>()
+      : null;
+
+    if (darknessRenderer == null || !darknessRenderer.enabled ||
+        lightMask == null || !lightMask.enabled || lightMask.sprite == null) {
+      Shader.SetGlobalFloat(heroLightCutoutEnabledId, 0);
+      return;
+    }
+
+    Bounds spriteBounds = lightMask.sprite.bounds;
+    Transform lightTransform = lightMask.transform;
+    Vector3 center = lightTransform.TransformPoint(spriteBounds.center);
+    Vector3 axisX = lightTransform.TransformVector(new Vector3(spriteBounds.extents.x, 0, 0));
+    Vector3 axisY = lightTransform.TransformVector(new Vector3(0, spriteBounds.extents.y, 0));
+
+    Shader.SetGlobalVector(heroLightWorldCenterId, new Vector4(center.x, center.y, 0, 0));
+    Shader.SetGlobalVector(heroLightWorldAxisXId, new Vector4(axisX.x, axisX.y, 0, 0));
+    Shader.SetGlobalVector(heroLightWorldAxisYId, new Vector4(axisY.x, axisY.y, 0, 0));
+    Shader.SetGlobalFloat(heroLightCutoutEnabledId, 1);
+  }
+
+  public static void DisableUndergroundLighting() {
+    foreach (GameObject darkness in GameObject.FindGameObjectsWithTag("Darkness")) {
+      darkness.SetActive(false);
+    }
+
+    SpriteRenderer[] caveLightRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+    foreach (SpriteRenderer caveLightRenderer in caveLightRenderers) {
+      if (caveLightRenderer.gameObject.name == "CaveLight") {
+        caveLightRenderer.gameObject.SetActive(false);
       }
     }
   }
