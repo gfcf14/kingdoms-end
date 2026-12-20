@@ -809,7 +809,7 @@ public class Helpers {
 
   public static string GetPortalSound(string portalType) {
     if (portalType == "") return "";
-    if (portalType == "gate") return "";
+    if (Helpers.IsValueInArray(Constants.portalsWithoutSound, portalType)) return "";
 
     if (portalType.Contains("stairs")) return "stairs";
     

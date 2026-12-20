@@ -338,6 +338,8 @@ public class Constants {
     "dark"
   };
 
+  public static string[] portalsWithoutSound = { "cave", "gate" };
+
   // TODO: consider if this will be used again in the future. If not, delete
   // public static string[] patrollerStates = {"attack", "burning", "death", "death-by-burning", "death-by-poison", "stunned", "stunned-on-attack", "walk"};
 
