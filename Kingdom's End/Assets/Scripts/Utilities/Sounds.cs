@@ -73,6 +73,13 @@ public class Sounds {
       Resources.Load<AudioClip>("SFX/running/wetland/4"),
       Resources.Load<AudioClip>("SFX/running/wetland/5"),
     }},
+    {"wood", new AudioClip[] {
+      Resources.Load<AudioClip>("SFX/running/wood/1"),
+      Resources.Load<AudioClip>("SFX/running/wood/2"),
+      Resources.Load<AudioClip>("SFX/running/wood/3"),
+      Resources.Load<AudioClip>("SFX/running/wood/4"),
+      Resources.Load<AudioClip>("SFX/running/wood/5"),
+    }},
   };
 
   public static AudioClip[] woodBreakingSounds = new AudioClip[] {
@@ -113,7 +120,8 @@ public class Sounds {
     {"item", Resources.Load<AudioClip>("SFX/items/falling/on-box")},
     {"sand", Resources.Load<AudioClip>("SFX/breakables/box/falling/on-sand")},
     {"snow", Resources.Load<AudioClip>("SFX/breakables/box/falling/on-snow")},
-    {"wetland", Resources.Load<AudioClip>("SFX/breakables/box/falling/on-wetland")}
+    {"wetland", Resources.Load<AudioClip>("SFX/breakables/box/falling/on-wetland")},
+    {"wood", Resources.Load<AudioClip>("SFX/breakables/box/falling/on-wood")}
   };
 
   static Dictionary<string, AudioClip> characterFallingSounds = new() {
@@ -128,7 +136,8 @@ public class Sounds {
     {"sand", Resources.Load<AudioClip>("SFX/falling/character/on-sand")},
     {"snow", Resources.Load<AudioClip>("SFX/falling/character/on-snow")},
     {"tile", Resources.Load<AudioClip>("SFX/falling/character/on-tile")},
-    {"wetland", Resources.Load<AudioClip>("SFX/falling/character/on-wetland")}
+    {"wetland", Resources.Load<AudioClip>("SFX/falling/character/on-wetland")},
+    {"wood", Resources.Load<AudioClip>("SFX/falling/character/on-wood")}
   };
 
   static Dictionary<string, AudioClip> droppableFallingSounds = new() {
@@ -142,6 +151,7 @@ public class Sounds {
     {"snow", Resources.Load<AudioClip>("SFX/items/falling/on-snow")},
     {"tile", Resources.Load<AudioClip>("SFX/items/falling/on-tile")},
     {"wetland", Resources.Load<AudioClip>("SFX/items/falling/on-wetland")},
+    {"wood", Resources.Load<AudioClip>("SFX/items/falling/on-wood")},
     {"interactable", Resources.Load<AudioClip>("SFX/breakables/box/falling/on-box")}
   };
 

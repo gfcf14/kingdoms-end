@@ -3458,6 +3458,7 @@ public class Objects
     {"water-deep", new ZoneSpecs() {animSpeed = 0.66f, groundMaterial = "wetland", jumpHeight = 10f, moveFriction = 0, moveSpeed = 0.8f}},
     {"water-shallow", new ZoneSpecs() {animSpeed = 0.66f, groundMaterial = "wetland", jumpHeight = 8f, moveFriction = 0, moveSpeed = 0.8f}},
     {"wetland", new ZoneSpecs() {animSpeed = 0.8f, groundMaterial = "wetland", jumpHeight = 8f, moveFriction = 0, moveSpeed = 0.8f}},
+    {"wood", new ZoneSpecs() {animSpeed = 1, groundMaterial = "wood", jumpHeight = 8f, moveFriction = 0, moveSpeed = 1}},
   };
 
   public static Dictionary<string, string> vendorNames = new() {

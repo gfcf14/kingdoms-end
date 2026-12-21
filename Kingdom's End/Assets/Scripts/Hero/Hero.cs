@@ -1851,13 +1851,7 @@ public class Hero : MonoBehaviour {
     if (colTag == "Zone") {
       Zone zoneScript = col.gameObject.GetComponent<Zone>();
 
-      ZoneSpecs currZoneSpecs = Helpers.GetOrException(Objects.zoneSpecs, zoneScript.type);
-
-      jumpHeight = currZoneSpecs.jumpHeight * (1 + (effectJump / 10));
-      anim.speed = currZoneSpecs.animSpeed * (1 + (effectSpeed / 10));
-      moveSpeed = currZoneSpecs.moveSpeed;
-      moveFriction = currZoneSpecs.moveFriction;
-      groundMaterial = currZoneSpecs.groundMaterial;
+      ApplyZoneSpecs(zoneScript);
     } else if (colTag == "DamageExplosion") {
       Explosion currentExplosion = col.gameObject.GetComponent<Explosion>();
 
@@ -1880,13 +1874,57 @@ public class Hero : MonoBehaviour {
 
     if (colTag == "Zone") {
       if (!Helpers.Intersects(heroCollider, col.gameObject.GetComponent<PolygonCollider2D>())) {
-        jumpHeight = GameData.playerJumpHeight * (1 + (effectJump / 10));
-        anim.speed = 1 + (effectSpeed / 10);
-        moveSpeed = GameData.playerMovementSpeed;
-        moveFriction = GameData.playerMovementFriction;
-        groundMaterial = "";
+        Zone overlappingZone = GetOverlappingZone(col);
+        if (overlappingZone != null) {
+          ApplyZoneSpecs(overlappingZone);
+        } else {
+          jumpHeight = GameData.playerJumpHeight * (1 + (effectJump / 10));
+          anim.speed = 1 + (effectSpeed / 10);
+          moveSpeed = GameData.playerMovementSpeed;
+          moveFriction = GameData.playerMovementFriction;
+          groundMaterial = "";
+        }
       }
     }
+  }
+
+  private void ApplyZoneSpecs(Zone zone) {
+    ZoneSpecs zoneSpecs = Helpers.GetOrException(Objects.zoneSpecs, zone.type);
+
+    jumpHeight = zoneSpecs.jumpHeight * (1 + (effectJump / 10));
+    anim.speed = zoneSpecs.animSpeed * (1 + (effectSpeed / 10));
+    moveSpeed = zoneSpecs.moveSpeed;
+    moveFriction = zoneSpecs.moveFriction;
+    groundMaterial = zoneSpecs.groundMaterial;
+  }
+
+  private Zone GetOverlappingZone(Collider2D exitingZone) {
+    // first, find colliders still overlapping the hero after the exiting zone is removed
+    Bounds bounds = heroCollider.bounds;
+    Collider2D[] overlappingColliders = Physics2D.OverlapBoxAll(bounds.center, bounds.size, 0f);
+    Zone fallbackZone = null;
+
+    foreach (Collider2D overlappingCollider in overlappingColliders) {
+      // the zone being exited and any colliders that are not surface zones must be ignored
+      if (overlappingCollider == exitingZone || overlappingCollider.gameObject.tag != "Zone") {
+        continue;
+      }
+
+      Zone zone = overlappingCollider.gameObject.GetComponent<Zone>();
+      // if no zone matches the current material, use zone as a fallback
+      if (fallbackZone == null) {
+        fallbackZone = zone;
+      }
+
+      // preserve the current surface while another zone with that material overlaps
+      ZoneSpecs zoneSpecs = Helpers.GetOrException(Objects.zoneSpecs, zone.type);
+      if (zoneSpecs.groundMaterial == groundMaterial) {
+        return zone;
+      }
+    }
+
+    // use any remaining zone, or null if the hero overlaps none
+    return fallbackZone;
   }
 
   private void CacheGroundTypeForAirborneMovement() {

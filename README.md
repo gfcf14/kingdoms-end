@@ -23,6 +23,8 @@ Below are links of the sound effects I use for the game. Note that the ORIGINAL 
 | breakables/box/falling/on-sand      | https://pixabay.com/sound-effects/sand-shovel-digging-356916/                                               |
 | breakables/box/falling/on-snow      | https://pixabay.com/sound-effects/hitting-snow-283338/                                                      |
 | breakables/box/falling/on-wetland   | https://pixabay.com/sound-effects/jumpintopuddle-96895/                                                     |
+| breakables/box/falling/on-wood      | https://pixabay.com/sound-effects/wood-door-slam-46791/                                                     |
+|                                     | https://pixabay.com/sound-effects/film-special-effects-walking-on-wood-363349/                              |
 | breakables/jar/breaking-1           | https://pixabay.com/sound-effects/plate-break-1-36468/                                                      |
 | breakables/vase/breaking-1          | https://pixabay.com/sound-effects/glass-smash-6266/                                                         |
 | chests/large                        | https://pixabay.com/sound-effects/wood-door-slam-46791/                                                     |
@@ -43,6 +45,7 @@ Below are links of the sound effects I use for the game. Note that the ORIGINAL 
 | falling/character/on-snow           | https://pixabay.com/sound-effects/hitting-snow-283338/                                                      |
 | falling/character/on-tile           | https://pixabay.com/sound-effects/running-14658/					                                        |
 | falling/character/on-wetland        | https://pixabay.com/sound-effects/jumpintopuddle-96895/                                                     |
+| falling/character/on-wood           | https://pixabay.com/sound-effects/film-special-effects-walking-on-wood-363349/                              |
 | gameover/game-over                  | ORIGINAL                                                                                                    |
 | hitting/block/basic                 | https://pixabay.com/sound-effects/swords-collide-230574/                                                    |
 | hitting/cloth-rip                   | https://pixabay.com/sound-effects/household-cloth-rippingwav-14481/                                         |
@@ -98,6 +101,7 @@ Below are links of the sound effects I use for the game. Note that the ORIGINAL 
 | items/falling/on-snow               | https://pixabay.com/sound-effects/hitting-snow-283338/	                                                    |
 | items/falling/on-tile               | https://pixabay.com/sound-effects/running-14658/   		                                                    |
 | items/falling/on-wetland            | https://pixabay.com/sound-effects/jumpintopuddle-96895/                                                     |
+| items/falling/on-wood               | https://pixabay.com/sound-effects/film-special-effects-walking-on-wood-363349/                              |
 | items/pick/money                    | https://pixabay.com/sound-effects/spilled-coins-101296/                                                     |
 | items/pick/normal                   | https://pixabay.com/sound-effects/item-pick-up-38258/                                                       |
 | items/pick/rare                     | https://pixabay.com/sound-effects/scale-e6-14577/                                                           |
@@ -165,6 +169,11 @@ Below are links of the sound effects I use for the game. Note that the ORIGINAL 
 | running/wetland/3                   | https://pixabay.com/sound-effects/footsteps-in-the-swamp-354544/                                            |
 | running/wetland/4                   | https://pixabay.com/sound-effects/footsteps-in-the-swamp-354544/                                            |
 | running/wetland/5                   | https://pixabay.com/sound-effects/footsteps-in-the-swamp-354544/                                            |
+| running/wood/1                      | https://pixabay.com/sound-effects/film-special-effects-walking-on-wood-363349/                              |
+| running/wood/2                      | https://pixabay.com/sound-effects/film-special-effects-walking-on-wood-363349/                              |
+| running/wood/3                      | https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/                            |
+| running/wood/4                      | https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/                            |
+| running/wood/5                      | https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/                            |
 | unequipped/kick                     | https://pixabay.com/sound-effects/swoosh-6339/                                                              |
 | unequipped/punch                    | https://pixabay.com/sound-effects/swoosh-6339/                                                              |
 | weapons/bow/basic                   | https://pixabay.com/sound-effects/swoosh-6339/                                                              |
