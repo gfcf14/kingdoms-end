@@ -52,8 +52,10 @@ public class MainOverlay : MonoBehaviour {
 
   public void UpdatePlayerPosition() {
     if (DataManager.instance.anchorIndex.Value != -1) {
-      float newHeroX = sceneAnchorers[DataManager.instance.anchorIndex.Value].transform.position.x;
-      float heroY = Hero.instance.transform.position.y;
+      GameObject currentAnchor = sceneAnchorers[DataManager.instance.anchorIndex.Value];
+
+      float newHeroX = currentAnchor.transform.position.x;
+      float heroY = Hero.instance.isGrounded ? currentAnchor.transform.position.y : Hero.instance.transform.position.y;
 
       if (Hero.instance.transform.position.x != newHeroX) {
         Hero.instance.transform.position = new Vector2(newHeroX, heroY);
