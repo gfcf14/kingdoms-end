@@ -47,11 +47,6 @@ public class ProjectileCollider : MonoBehaviour {
     }
   }
 
-  // TODO: consider if this should be used for anything
-  void Disappear(GameObject parentObject) {
-    parentObject.GetComponent<Projectile>().StopProjectile();
-  }
-
   void Explode(GameObject parentObject) {
     parentObject.GetComponent<Projectile>().StopProjectile();
     GameObject projectileExplosion = Instantiate(Helpers.GetOrException(Objects.prefabs, "explosion"), transform.position, Quaternion.identity, transform.parent);

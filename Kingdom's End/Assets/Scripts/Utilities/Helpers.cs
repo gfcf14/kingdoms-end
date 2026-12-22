@@ -19,34 +19,11 @@ public class Helpers {
     return IsValueInArray(Constants.nonBouncingThrowables.Concat(Constants.nonBouncingProjectiles).ToArray(), type);
   }
 
-  public static bool IsSmallRotatingThrowable(string type) {
-    return IsValueInArray(Constants.smallRotatingThrowables, type);
-  }
 
   public static bool IsUsableItem(string type, bool shouldDisable = false) {
     if (shouldDisable) return false;
 
     return IsValueInArray(Constants.usableItemTypes, type);
-  }
-
-  public static Color GetColorFromResistances(string[] elementResistances) {
-    int resistancesLength = elementResistances.Length;
-
-    if (resistancesLength == 0) {
-      return Color.white;
-    }
-
-    float r = 0;
-    float g = 0;
-    float b = 0;
-
-    foreach (string currentElementResistance in elementResistances) {
-      r += GetOrException(Colors.elementResistancesColors, currentElementResistance).r;
-      g += GetOrException(Colors.elementResistancesColors, currentElementResistance).g;
-      b += GetOrException(Colors.elementResistancesColors, currentElementResistance).b;
-    }
-
-    return new Color(r / resistancesLength, g / resistancesLength, b / resistancesLength);
   }
 
   public static void TogglePause(bool pauseState, GameObject pauseCanvas) {
@@ -156,11 +133,6 @@ public class Helpers {
     return itemGroup[UnityEngine.Random.Range(0, itemGroup.Length)];
   }
 
-  // TODO: consider how to consolidate this with GetRandomItemFromGroup
-  public static Sprite GetRandomSpriteFromGroup(Sprite[] itemGroup) {
-    return itemGroup[UnityEngine.Random.Range(0, itemGroup.Length)];
-  }
-
   public static AudioClip GetRandomClipFromGroup(AudioClip[] audioclipGroup) {
     // if (audioclipGroup.Length == 1) {
     //   return audioclipGroup[0];
@@ -214,17 +186,9 @@ public class Helpers {
     return randomItemKey + "|" + rarity;
   }
 
-  public static string PascalToKebab(string input) {
-    return string.Concat(input.Select((x, i) => i > 0 && char.IsUpper(x) ? "-" + char.ToLower(x) : x.ToString())).ToLower();
-  }
-
   // splits the input by '-', capitalizes the first letter of each word, then joins them by a space
   public static string KebabToCharacter(string input) {
     return string.Join(" ", input.Split('-').Select(word => char.ToUpper(word[0]) + word.Substring(1)));
-  }
-
-  public static string KebabToObject(string input) {
-    return string.Concat(input.Split('-').Select(word => char.ToUpper(word[0]) + word.Substring(1)));
   }
 
   public static bool HasItem(List<Item> items, string key) {
@@ -283,25 +247,6 @@ public class Helpers {
     }
 
     return 0;
-  }
-
-  public static int GetTextDisplayWidth(string text) {
-    int textDisplayWidth = 0;
-
-    for (int i = 0; i < text.Length; i++) {
-      textDisplayWidth += GetCharacterDisplayWidth(text[i]);
-    }
-
-    return textDisplayWidth;
-  }
-
-  // gets tile index based on name passed
-  public static int GetTileIndex(string tileName = null) {
-    if (tileName == null) {
-      return -1;
-    }
-
-    return int.Parse(tileName.Split('_')[1]);
   }
 
   // recursive function to get exp for levels between 21 and 40
@@ -529,10 +474,6 @@ public class Helpers {
     return val > limit || val < -limit;
   }
 
-  public static bool IsWithinRange(float val, float limit) {
-    return val < limit && val > -limit;
-  }
-
   public static bool RequiresProjectile(string itemType) {
     return Helpers.IsValueInArray(Constants.projectileHoldingWeaponTypes, itemType);
   }
@@ -585,28 +526,6 @@ public class Helpers {
     } catch (KeyNotFoundException e) {
       throw new KeyNotFoundException("The key '" + key.ToString() + "' was not found in the dictionary", e);
     }
-  }
-
-  public static Color HexToColor(string hex) {
-    ColorUtility.TryParseHtmlString(hex, out var color);
-    return color;
-  }
-
-  public static bool IsPlayingAnimation(Animator anim, string name) {
-    AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
-    return stateInfo.IsName(name);
-  }
-
-  public static bool IsAnyPlaying(Animator anim, string[] animationNames) {
-    AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
-
-    foreach (string animationName in animationNames) {
-      if (stateInfo.IsName(animationName)) {
-        return true;
-      }
-    }
-
-    return false;
   }
 
   public static string Capitalize(string s) {

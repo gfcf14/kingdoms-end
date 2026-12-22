@@ -64,24 +64,6 @@ public class Breakable : MonoBehaviour {
 
   void Update() {}
 
-  bool CheckIfGrounded() {
-    Collider2D[] colliders = Physics2D.OverlapBoxAll(new Vector2(transform.position.x, transform.position.y + breakableCollider.offset.y), breakableCollider.size, 0f);
-
-    // if (gameObject.name == "Breakable (3)") {
-    //   DrawRectangle(new Vector2(transform.position.x, transform.position.y + breakableCollider.offset.y), breakableCollider.size);
-    // }
-
-    foreach(Collider2D currentCollider in colliders) {
-      if (currentCollider != breakableCollider) {
-        if (currentCollider.gameObject.name == "Floor" || transform.position.y > currentCollider.gameObject.transform.position.y) {
-          return true;
-        }
-      }
-    }
-
-    return false;
-  }
-
   private void OnCollisionEnter2D(Collision2D col) {
     string colTag = col.gameObject.tag;
 
