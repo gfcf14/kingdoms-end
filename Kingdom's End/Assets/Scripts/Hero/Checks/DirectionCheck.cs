@@ -29,10 +29,19 @@ public class DirectionCheck : MonoBehaviour {
       }
 
       if (direction == "back" && col.tag == "Wall") { // starts the slam sequence
-        if (Hero.instance.isHurt == 3) {
+        // only the left-facing airborne hurt throwback uses the back-wall slam response
+        bool shouldSlam = Hero.instance.isHurt == 3 && Hero.instance.isFacingLeft;
+        if (shouldSlam) {
+          // use the physics body's pose as the authoritative starting point for the correction
+          Vector2 bodyPositionBeforeSlam = Hero.instance.body.position;
           Hero.instance.body.linearVelocity = Vector2.zero;
+          // disable interpolation while teleporting so the rendered Hero follows the physics body
+          Hero.instance.body.interpolation = RigidbodyInterpolation2D.None;
           Hero.instance.isSlammed = true;
-          Hero.instance.ModifyPosition(new Vector2(transform.position.x + ((Hero.instance.heroWidth * Hero.instance.direction) / 3), transform.position.y));
+          // move a full Hero width away from the wall to clear the enclosure
+          Vector2 slamPosition = bodyPositionBeforeSlam + Vector2.right * (Hero.instance.heroWidth * Hero.instance.direction);
+          Hero.instance.body.position = slamPosition;
+          Hero.instance.transform.position = slamPosition;
         }
       } else if (direction == "bottom" && col.tag == "Floor") {
         if (Hero.instance.isFallingSlammed == true) { // transitions slam sequence from falling to recover

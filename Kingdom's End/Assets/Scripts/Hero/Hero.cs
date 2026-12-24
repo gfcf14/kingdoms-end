@@ -13,6 +13,8 @@ public class Hero : MonoBehaviour {
   [SerializeField] public float speed = 5;
   [SerializeField] public string groundType = "level";
 
+  private const float maxAirHurtHorizontalVelocity = 11.25f; // caps airborne hurt knockback to avoid trapping the Hero in wall geometry
+
   // to hold onto the ground type value should an action modify it
   [SerializeField] public string tempGroundType = "";
 
@@ -40,6 +42,7 @@ public class Hero : MonoBehaviour {
   private BoxCollider2D directionCheckFrontCollider;
   private BoxCollider2D directionCheckBottomCollider;
   public Rigidbody2D body;
+  private CollisionDetectionMode2D defaultCollisionDetectionMode; // preserves the configured mode while knockback uses continuous collision detection
   public Animator anim;
   private SpriteRenderer heroRenderer;
   private AudioSource audioSource;
@@ -318,6 +321,7 @@ public class Hero : MonoBehaviour {
     directionCheckFrontCollider = transform.Find("DirectionCheck-Front").GetComponent<BoxCollider2D>();
     directionCheckBottomCollider = transform.Find("DirectionCheck-Bottom").GetComponent<BoxCollider2D>();
     body = GetComponent<Rigidbody2D>();
+    defaultCollisionDetectionMode = body.collisionDetectionMode; // restores the scene's collision mode after hurt recovery
     anim = GetComponent<Animator>();
     heroRenderer = GetComponent<SpriteRenderer>();
     audioSource = GetComponent<AudioSource>();
@@ -1542,7 +1546,10 @@ public class Hero : MonoBehaviour {
           body.linearVelocity = new Vector2(2 * hurtLevel * direction * (hurtFromBehind ? 1 : -1), 0);
         break;
         case 3: // thrown back (air "parabola")
-          body.linearVelocity = new Vector2(6 * hurtLevel * direction * (hurtFromBehind ? 1 : -1), 2 * hurtLevel);
+          body.collisionDetectionMode = CollisionDetectionMode2D.Continuous; // prevents tunneling through walls during the fast throwback
+          float throwbackVelocityX = 6 * hurtLevel * direction * (hurtFromBehind ? 1 : -1); // preserves the existing knockback direction and requested strength
+          float cappedThrowbackVelocityX = Mathf.Clamp(throwbackVelocityX, -maxAirHurtHorizontalVelocity, maxAirHurtHorizontalVelocity); // bound only horizontal travel and keeps the vertical arc unchanged
+          body.linearVelocity = new Vector2(cappedThrowbackVelocityX, 2 * hurtLevel); // applies the capped horizontal velocity with the original vertical velocity
         break;
       }
     }
@@ -1615,6 +1622,7 @@ public class Hero : MonoBehaviour {
     isHurt = 0;
     body.gravityScale = 1;
     body.interpolation = RigidbodyInterpolation2D.Interpolate;
+    body.collisionDetectionMode = defaultCollisionDetectionMode; // restores discrete/continuous behavior configured on the Hero
   }
 
   void ClearPunch() {
@@ -2233,6 +2241,11 @@ public class Hero : MonoBehaviour {
     Collider2D otherCollider = col.otherCollider;
     string colTag = col.gameObject.tag;
 
+    // resolves hurt knockback against the solid Wall collider if a thin direction trigger was skipped
+    if (HandleHurtWallCollision(col)) {
+      return;
+    }
+
     // TODO: consider the use of collisionDirection and remove it if not needed
     collisionDirection = GetGroundCollisionDirection();
 
@@ -2246,6 +2259,54 @@ public class Hero : MonoBehaviour {
         GroundOnIncline();
       }
     }
+  }
+
+  // uses solid contact as a fallback for high-speed hurt knockback that misses a direction trigger
+  private bool HandleHurtWallCollision(Collision2D collision) {
+    // ignore non-hurt, grounded, already-resolved, and non-Hero-body contacts
+    if (isHurt != 3 ||
+        isGrounded ||
+        isSlammed ||
+        blockedDirection != "" ||
+        collision.otherCollider != heroCollider ||
+        !collision.collider.CompareTag("Wall")) {
+      return false;
+    }
+
+    // find which side of the Hero the solid wall contacted from using the contact normal
+    int wallSide = 0;
+    for (int i = 0; i < collision.contactCount; i++) {
+      ContactPoint2D contact = collision.GetContact(i);
+      Vector2 towardHero = (Vector2)heroCollider.bounds.center - contact.point;
+      Vector2 normalTowardHero = contact.normal;
+
+      if (Vector2.Dot(normalTowardHero, towardHero) < 0f) {
+        normalTowardHero = -normalTowardHero;
+      }
+
+      if (Mathf.Abs(normalTowardHero.x) >= 0.5f) {
+        wallSide = normalTowardHero.x < 0f ? 1 : -1;
+        break;
+      }
+    }
+
+    if (wallSide == 0) {
+      return false;
+    }
+
+    if (isFacingLeft && wallSide > 0) {
+      body.linearVelocity = Vector2.zero;
+      body.interpolation = RigidbodyInterpolation2D.None;
+      isSlammed = true;
+      // move the physics body and rendered Transform together, away from the back wall
+      Vector2 slamPosition = body.position + Vector2.right * (heroWidth * direction);
+      body.position = slamPosition;
+      transform.position = slamPosition;
+    } else {
+      FinishActionFromWallBump(wallSide);
+    }
+
+    return true;
   }
 
   private void OnCollisionStay2D(Collision2D col) {

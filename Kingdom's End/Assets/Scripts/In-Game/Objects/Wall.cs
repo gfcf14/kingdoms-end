@@ -44,12 +44,16 @@ public class Wall : MonoBehaviour {
       GameObject objectColliding = col.gameObject;
       string colName = objectColliding.name;
       int wallSide = GetWallSide(col);
+      Hero hero = Hero.instance; // reuse the Hero reference while selecting the back-wall response
 
       if (colName == "DirectionCheck-Front") {
         Hero.instance.airEdgeCheckScript.HandleFrontWallContact(Hero.instance, col, wallSide);
-      } else if (colName == "DirectionCheck-Back" && !Hero.instance.isGrounded && Hero.instance.isHurt != 3) { // implies a hero back collision with wall when not slammed
+      } else if (colName == "DirectionCheck-Back" &&
+                 !hero.isGrounded &&
+                 !(hero.isHurt == 3 && hero.isFacingLeft)) {
+        // let DirectionCheck handle the left-facing hurt slam; other airborne back contacts bump away
         Debug.Log("bump from back");
-        Hero.instance.Bump(bumpX: -wallSide * Hero.instance.heroWidth / 4, specificBlockDirection: wallSide > 0 ? "right" : "left");
+        hero.Bump(bumpX: -wallSide * hero.heroWidth / 4, specificBlockDirection: wallSide > 0 ? "right" : "left");
       } else if (colName == "WeaponCollider" && Hero.instance.isDropKicking) {
         Hero.instance.FinishActionFromWallBump(wallSide);
       } else {

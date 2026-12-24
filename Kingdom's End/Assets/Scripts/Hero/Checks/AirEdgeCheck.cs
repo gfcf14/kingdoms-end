@@ -21,8 +21,23 @@ public class AirEdgeCheck : MonoBehaviour {
   }
 
   private void HandleFrontContact(Hero hero, Collider2D frontCheck, int wallSide, bool floorContact) {
-    // Ignore contacts that are grounded, already bump-locked, or not part of an air action.
-    if (hero.isGrounded || hero.blockedDirection != "" || (!hero.isJumping && !hero.isFalling)) return;
+    // ignore contacts that are grounded, already bump-locked, or not part of an air action
+    // include hurt throwback as airborne so its wall contact receives a deliberate response
+    if (hero.isGrounded || hero.blockedDirection != "" ||
+        (!hero.isJumping && !hero.isFalling && hero.isHurt != 3)) {
+      return;
+    }
+
+    // a front Floor trigger can precede its paired Wall trigger; hurt knockback should only react to the Wall
+    if (floorContact && hero.isHurt == 3) {
+      return;
+    }
+
+    // hurt throwback is involuntary movement, so it must not step over a wall based on input
+    if (hero.isHurt == 3) {
+      BumpFromFront(hero, wallSide);
+      return;
+    }
 
     bool movingForward = hero.horizontalInput * hero.direction > Constants.inputThreshold;
     if (!movingForward) {

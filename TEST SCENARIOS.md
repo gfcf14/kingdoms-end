@@ -163,5 +163,26 @@ Manually verify Hero movement and interactions with other objects.
 - Hitting the ceiling triggers the `ceiling-collision` animation.
 - The Hero can continue moving along the path in the direction of travel and does not wall-bump or recoil backward.
 
+### WB-07: Wall bump during airborne enemy knockback
+
+**Example setup**
+- In the Ruins scene, use `Room - U Dell` and the adjacent `Room - Ruins to Desert` intersection.
+- Use the enemy on the raised platform toward the right side of `Room - U Dell`.
+
+**Steps**
+1. Jump beside the enemy so its attack hits the Hero while airborne.
+2. Let the resulting knockback carry the Hero into the wall at the upper-left side of the intersection.
+3. Keep the Hero facing left so the wall reaches the back check; repeat with the Hero turned so the wall reaches the front check.
+4. Repeat while affected by wind magic damage.
+5. If the Hero still gets stuck, record the Hero's position and whether the back-wall slam or front-wall bump occurred.
+
+**Expected**
+- Airborne hurt knockback has a horizontal velocity no greater than 11.25 units/second, with or without wind magic damage.
+- When facing left and the wall reaches the back check during airborne hurt knockback, the Hero enters the slam sequence instead of wall-bumping.
+- If the wall reaches the front check, the Hero wall-bumps away instead of stepping over the wall or becoming stuck against it.
+- A front Floor contact by itself does not trigger a hurt-knockback bump before the Wall contact is handled.
+- The slam displaces the Hero clear of the wall enclosure; the Hero lands in open space, can leave the intersection, and recovers movement normally.
+- The Hero completes the front-wall bump response and recovers movement after landing.
+
 ## Results
 Record the build, platform, status, and any reproduction notes when a test fails or behaves intermittently.
