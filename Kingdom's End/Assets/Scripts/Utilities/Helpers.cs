@@ -5,8 +5,43 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class Helpers {
+  private static GUIStyle? velocityLabelStyle;
+
+  public static void DrawVelocityRays(Rigidbody2D body, Vector3 origin) {
+    if (body == null) return;
+
+    Vector2 velocity = body.linearVelocity;
+    Debug.DrawRay(origin + Vector3.up * 0.01f, Vector2.right * velocity.x, GetOrException(Colors.raycastColors, "vx"));
+    Debug.DrawRay(origin + Vector3.down * 0.01f, Vector2.up * velocity.y, GetOrException(Colors.raycastColors, "vy"));
+  }
+
+  // draws velocity in numeric form, i.e. v = (x,y) where x and y are in units per second
+  public static void DrawVelocityGizmoLabel(Transform target, float verticalOffset) {
+    #if UNITY_EDITOR
+        Rigidbody2D body = target.GetComponent<Rigidbody2D>();
+        if (body == null) return;
+
+        Vector2 velocity = body.linearVelocity;
+        if (velocityLabelStyle == null) {
+          velocityLabelStyle = new GUIStyle(GUI.skin.label) {
+            fontSize = 12,
+            richText = true,
+            fontStyle = FontStyle.Bold
+          };
+        }
+
+        string xColor = ColorUtility.ToHtmlStringRGB(GetOrException(Colors.raycastColors, "vx"));
+        string yColor = ColorUtility.ToHtmlStringRGB(GetOrException(Colors.raycastColors, "vy"));
+        string label = $"v=(<color=#{xColor}>{velocity.x:F2}</color>,<color=#{yColor}>{velocity.y:F2}</color>)";
+        Handles.Label(target.position + Vector3.up * verticalOffset, label, velocityLabelStyle);
+    #endif
+  }
+
   public static int GetDamage(string weaponWielded) {
     if (IsValueInArray(Constants.enemyProjectiles, weaponWielded)) {
       return GetOrException(Objects.projectileDamages, weaponWielded);

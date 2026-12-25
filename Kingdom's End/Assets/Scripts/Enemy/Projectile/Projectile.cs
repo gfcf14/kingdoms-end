@@ -51,6 +51,13 @@ public class Projectile : MonoBehaviour {
     if (Helpers.IsValueInArray(Constants.rotatingProjectiles.Concat(Constants.rotatingThrowables).ToArray(), key)) {
       transform.Rotate(0f, 0f, 1440f * Time.deltaTime * directionFactor);
     }
+
+    // DEBUG for VELOCITY: draws the speeds used by the projectile to see the direction taken on movement
+      Helpers.DrawVelocityRays(body, transform.position);
+  }
+
+  void OnDrawGizmos() {
+    Helpers.DrawVelocityGizmoLabel(transform, 0.5f);
   }
 
   public void StopProjectile() {

@@ -120,14 +120,6 @@ public class Throwable : MonoBehaviour {
       }
     }
 
-    // DEBUG for VELOCITY: draws the speeds used by the player to attempt to understand the direction taken on movement
-      // x velocity
-      Debug.DrawRay(currentPosition, new Vector2(horizontalSpeed, 0), Helpers.GetOrException(Colors.raycastColors, "vx"));
-
-      // y velocity
-      Debug.DrawRay(currentPosition, new Vector2(0, verticalSpeed), Helpers.GetOrException(Colors.raycastColors, "vy"));
-
-      // overall speed direction
       Debug.DrawRay(transform.position, body.linearVelocity, Helpers.GetOrException(Colors.raycastColors, "vxy"));
   }
 
@@ -165,6 +157,13 @@ public class Throwable : MonoBehaviour {
         }
       }
     }
+
+    // DEBUG for VELOCITY: draws the speeds used by the throwable to see the direction taken on movement
+      Helpers.DrawVelocityRays(body, transform.position);
+  }
+
+  void OnDrawGizmos() {
+    Helpers.DrawVelocityGizmoLabel(transform, 0.5f);
   }
 
   public void DestroyExtra() {

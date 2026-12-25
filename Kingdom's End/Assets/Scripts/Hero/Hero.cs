@@ -1068,12 +1068,8 @@ public class Hero : MonoBehaviour {
 
     // THE DEBUG OPTIONS BELOW SHOULD IDEALLY BE TESTED INDIVIDUALLY (by commenting out all others when testing one) to avoid over saturating the window with colors
 
-    // DEBUG for VELOCITY: draws the speeds used by the player to attempt to understand the direction taken on movement
-      // x velocity
-      Debug.DrawRay(new Vector2(transform.position.x, transform.position.y + 0.01f), Vector2.right * body.linearVelocity.x, Helpers.GetOrException(Colors.raycastColors, "vx"));
-
-      // y velocity
-      Debug.DrawRay(new Vector2(transform.position.x, transform.position.y - 0.01f), Vector2.up * body.linearVelocity.y, Helpers.GetOrException(Colors.raycastColors, "vy"));
+    // DEBUG for VELOCITY: draws the speeds used by the player to attempt to see the direction taken on movement
+      Helpers.DrawVelocityRays(body, transform.position);
 
       // overall speed direction
       Debug.DrawRay(transform.position, body.linearVelocity, Helpers.GetOrException(Colors.raycastColors, "vxy"));
@@ -1744,6 +1740,10 @@ public class Hero : MonoBehaviour {
                       "Shooting: " + isShootingPull + "\n" +
                       "Shield HP: " + currentShieldHP + "\n" : "";
     GUI.Label(new Rect(0, 0, 200, 400), guiLabel);
+  }
+
+  private void OnDrawGizmos() {
+    Helpers.DrawVelocityGizmoLabel(transform, heroHeight / 2f + 0.25f);
   }
 
   private void Fall() {

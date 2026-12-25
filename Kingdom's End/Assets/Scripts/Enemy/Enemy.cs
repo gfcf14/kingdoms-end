@@ -420,6 +420,9 @@ public class Enemy : MonoBehaviour {
   }
 
   void Update() {
+    // DEBUG for VELOCITY: draws the speeds used by the enemy to see the direction taken on movement
+      Helpers.DrawVelocityRays(body, transform.position);
+
     if (enemyRenderer != null) {
       enemyHeight = enemyRenderer.bounds.size.y;
       enemyWidth = enemyRenderer.bounds.size.x;
@@ -1159,6 +1162,10 @@ public class Enemy : MonoBehaviour {
     //   string guiLabel = "Attacks received: " + attacksReceived + "\n";
     //   GUI.Label(new Rect(600, 0, 200, 400), guiLabel);
     // }
+  }
+
+  private void OnDrawGizmos() {
+    Helpers.DrawVelocityGizmoLabel(transform, enemyHeight / 2f + 0.25f);
   }
 
   public void RemoveRigidBody() {
