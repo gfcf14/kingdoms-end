@@ -181,7 +181,8 @@ Manually verify Hero movement and interactions with other objects.
 - When facing left and the wall reaches the back check during airborne hurt knockback, the Hero enters the slam sequence instead of wall-bumping.
 - If the wall reaches the front check, the Hero wall-bumps away instead of stepping over the wall or becoming stuck against it.
 - A front Floor contact by itself does not trigger a hurt-knockback bump before the Wall contact is handled.
-- The slam displaces the Hero clear of the wall enclosure; the Hero lands in open space, can leave the intersection, and recovers movement normally.
+- The slam stops horizontal knockback with no visible wall rebound (the separation correction is at most two sprite pixels).
+- The Hero continues falling instead of remaining in a prolonged wall slide, lands, can leave the intersection, and recovers movement normally.
 - The Hero completes the front-wall bump response and recovers movement after landing.
 
 ## Results

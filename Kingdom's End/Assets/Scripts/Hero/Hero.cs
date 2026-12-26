@@ -259,6 +259,7 @@ public class Hero : MonoBehaviour {
   private const float groundSupportGracePeriod = 0.1f;
   private const float wallBumpRecoilDuration = 0.15f;
   private const float speedBoostWallBumpDistanceMultiplier = 1.5f;
+  private const float slamWallSeparationPixels = 2f;
   private float groundSupportLostAt = -1f;
   private float wallBumpRecoilRemaining = 0f;
   private float wallBumpRecoilVelocity = 0f;
@@ -2295,18 +2296,26 @@ public class Hero : MonoBehaviour {
     }
 
     if (isFacingLeft && wallSide > 0) {
-      body.linearVelocity = Vector2.zero;
-      body.interpolation = RigidbodyInterpolation2D.None;
-      isSlammed = true;
-      // move the physics body and rendered Transform together, away from the back wall
-      Vector2 slamPosition = body.position + Vector2.right * (heroWidth * direction);
-      body.position = slamPosition;
-      transform.position = slamPosition;
+      ResolveHurtWallSlam(wallSide);
     } else {
       FinishActionFromWallBump(wallSide);
     }
 
     return true;
+  }
+
+  public void ResolveHurtWallSlam(int wallSide) {
+    if (isSlammed) return;
+
+    body.linearVelocity = new Vector2(0f, Mathf.Min(body.linearVelocity.y, 0f));
+    body.interpolation = RigidbodyInterpolation2D.None;
+    isSlammed = true;
+
+    float worldUnitsPerPixel = heroRenderer.bounds.size.x / heroRenderer.sprite.rect.width;
+    Vector2 separation = Vector2.left * (wallSide * slamWallSeparationPixels * worldUnitsPerPixel);
+    Vector2 slamPosition = body.position + separation;
+    body.position = slamPosition;
+    transform.position = slamPosition;
   }
 
   private void OnCollisionStay2D(Collision2D col) {
