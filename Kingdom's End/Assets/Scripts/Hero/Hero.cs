@@ -2091,6 +2091,11 @@ public class Hero : MonoBehaviour {
 
   // moves the player back a bit to ensure behavior is correct
   public void Bump(float bumpX = 0, float bumpY = 0, string specificBlockDirection = "") {
+    bool shouldSlam = isHurt == 3 && isFacingLeft && specificBlockDirection == "right";
+    if (shouldSlam) {
+      bumpX = 0f;
+    }
+
     // a wall bump ends the jump and consumes remaining midair jumps until landing.
     isGrounded = false;
     isJumping = false;
@@ -2105,6 +2110,10 @@ public class Hero : MonoBehaviour {
     body.linearVelocity = new Vector2(wallBumpRecoilVelocity, Mathf.Min(body.linearVelocity.y, 0f));
     float bumpDistanceMultiplier = effectSpeed > 0f ? speedBoostWallBumpDistanceMultiplier : 1f;
     ModifyPosition(new Vector2(transform.position.x + bumpX * bumpDistanceMultiplier, transform.position.y + bumpY));
+
+    if (shouldSlam) {
+      ResolveHurtWallSlam(wallSide: 1);
+    }
   }
 
   private bool IsTopLandingContact(Collision2D collision, Collider2D heroCollisionCollider) {
