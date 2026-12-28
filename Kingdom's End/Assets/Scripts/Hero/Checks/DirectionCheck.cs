@@ -6,12 +6,23 @@ public class DirectionCheck : MonoBehaviour {
   void Update() {}
 
   private void OnTriggerEnter2D(Collider2D col) {
+    Hero hero = Hero.instance;
+
     if (direction == "front" && col.CompareTag("Incline")) {
       Hero.instance.EnterIncline(col);
     }
 
     if (direction == "front" && col.CompareTag("Floor") && !col.isTrigger) {
-      Hero.instance.airEdgeCheckScript.HandleFrontFloorContact(Hero.instance, GetComponent<Collider2D>());
+      hero.airEdgeCheckScript.HandleFrontFloorContact(Hero.instance, GetComponent<Collider2D>());
+    }
+
+    if (col.CompareTag("Wall") && hero.isHurt == 3 && !hero.isGrounded && !hero.isSlammed && (hero.blockedDirection == "" || direction == "back")) {
+      string blockedDirection = direction == "front"
+        ? (hero.isFacingLeft ? "left" : "right")
+        : direction == "back"
+          ? (hero.isFacingLeft ? "right" : "left")
+          : "";
+      hero.Bump(specificBlockDirection: blockedDirection, isBackWallContact: direction == "back");
     }
 
     // wall contact at the feet is not ground support; floor contact still is.
@@ -28,13 +39,7 @@ public class DirectionCheck : MonoBehaviour {
         }
       }
 
-      if (direction == "back" && col.tag == "Wall") { // starts the slam sequence
-        // only the left-facing airborne hurt throwback uses the back-wall slam response
-        bool shouldSlam = Hero.instance.isHurt == 3 && Hero.instance.isFacingLeft;
-        if (shouldSlam) {
-          Hero.instance.ResolveHurtWallSlam(-Hero.instance.direction);
-        }
-      } else if (direction == "bottom" && col.tag == "Floor") {
+      if (direction == "bottom" && col.tag == "Floor") {
         if (Hero.instance.isFallingSlammed == true) { // transitions slam sequence from falling to recover
           Hero.instance.isFallingSlammed = false;
         } else if (Hero.instance.currentHP == 0) { // starts the dead throwback animation

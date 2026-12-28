@@ -46,11 +46,13 @@ public class Wall : MonoBehaviour {
       int wallSide = GetWallSide(col);
       Hero hero = Hero.instance; // reuse the Hero reference while selecting the back-wall response
 
-      if (colName == "DirectionCheck-Front") {
+      if (colName == "DirectionCheck-Front" && hero.isHurt != 3) {
         Hero.instance.airEdgeCheckScript.HandleFrontWallContact(Hero.instance, col, wallSide);
       } else if (colName == "DirectionCheck-Back" && !hero.isGrounded) {
-        Debug.Log("back-wall contact");
-        hero.Bump(bumpX: -wallSide * hero.heroWidth / 4, specificBlockDirection: wallSide > 0 ? "right" : "left");
+        if (hero.isHurt != 3) {
+          Debug.Log("back-wall contact");
+          hero.Bump(bumpX: -wallSide * hero.heroWidth / 4, specificBlockDirection: wallSide > 0 ? "right" : "left");
+        }
       } else if (colName == "WeaponCollider" && Hero.instance.isDropKicking) {
         Hero.instance.FinishActionFromWallBump(wallSide);
       } else {

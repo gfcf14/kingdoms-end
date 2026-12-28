@@ -172,14 +172,15 @@ Manually verify Hero movement and interactions with other objects.
 **Steps**
 1. Jump beside the enemy so its attack hits the Hero while airborne.
 2. Let the resulting knockback carry the Hero into the wall at the upper-left side of the intersection.
-3. Keep the Hero facing left so the wall reaches the back check; repeat with the Hero turned so the wall reaches the front check.
+3. Repeat with the wall reaching the front, back, top, and bottom DirectionCheck probes, including both facing directions.
 4. Repeat while affected by wind magic damage.
 5. If the Hero still gets stuck, record the Hero's position and whether the back-wall slam or front-wall bump occurred.
 
 **Expected**
 - Airborne hurt knockback has a horizontal velocity no greater than 11.25 units/second, with or without wind magic damage.
-- When facing left and the wall reaches the back check during airborne hurt knockback, the Hero enters the slam sequence instead of wall-bumping.
-- If the wall reaches the front check, the Hero wall-bumps away instead of stepping over the wall or becoming stuck against it.
+- Any DirectionCheck contact with a Wall during airborne hurt knockback stops the horizontal throwback before the Hero passes through.
+- Only a back-check Wall contact starts the slam; front, top, and bottom contacts do not start the slam.
+- The back-check slam separates the Hero from the wall in the correct direction regardless of which way the knockback is traveling.
 - A front Floor contact by itself does not trigger a hurt-knockback bump before the Wall contact is handled.
 - The slam stops horizontal knockback with no visible wall rebound (the separation correction is at most two sprite pixels).
 - The Hero continues falling instead of remaining in a prolonged wall slide, lands, can leave the intersection, and recovers movement normally.

@@ -13,7 +13,7 @@ public class Hero : MonoBehaviour {
   [SerializeField] public float speed = 5;
   [SerializeField] public string groundType = "level";
 
-  private const float maxAirHurtHorizontalVelocity = 11.25f; // caps airborne hurt knockback to avoid trapping the Hero in wall geometry
+  private const float maxAirHurtHorizontalVelocity = 8.5f; // caps airborne hurt knockback to avoid trapping the Hero in wall geometry
 
   // to hold onto the ground type value should an action modify it
   [SerializeField] public string tempGroundType = "";
@@ -2090,9 +2090,9 @@ public class Hero : MonoBehaviour {
   }
 
   // moves the player back a bit to ensure behavior is correct
-  public void Bump(float bumpX = 0, float bumpY = 0, string specificBlockDirection = "") {
-    bool shouldSlam = isHurt == 3 && isFacingLeft && specificBlockDirection == "right";
-    if (shouldSlam) {
+  public void Bump(float bumpX = 0, float bumpY = 0, string specificBlockDirection = "", bool isBackWallContact = false) {
+    bool shouldSlam = isHurt == 3 && isBackWallContact;
+    if (isHurt == 3) {
       bumpX = 0f;
     }
 
@@ -2109,10 +2109,12 @@ public class Hero : MonoBehaviour {
     wallBumpRecoilRemaining = wallBumpRecoilVelocity == 0f ? 0f : wallBumpRecoilDuration;
     body.linearVelocity = new Vector2(wallBumpRecoilVelocity, Mathf.Min(body.linearVelocity.y, 0f));
     float bumpDistanceMultiplier = effectSpeed > 0f ? speedBoostWallBumpDistanceMultiplier : 1f;
-    ModifyPosition(new Vector2(transform.position.x + bumpX * bumpDistanceMultiplier, transform.position.y + bumpY));
 
     if (shouldSlam) {
-      ResolveHurtWallSlam(wallSide: 1);
+      int wallSide = specificBlockDirection == "right" ? 1 : -1;
+      ResolveHurtWallSlam(wallSide);
+    } else {
+      ModifyPosition(new Vector2(transform.position.x + bumpX * bumpDistanceMultiplier, transform.position.y + bumpY));
     }
   }
 
@@ -2273,29 +2275,33 @@ public class Hero : MonoBehaviour {
 
   // uses solid contact as a fallback for high-speed hurt knockback that misses a direction trigger
   private bool HandleHurtWallCollision(Collision2D collision) {
-    // ignore non-hurt, grounded, already-resolved, and non-Hero-body contacts
+    // ignore non-hurt, grounded, and non-Hero-body contacts
     if (isHurt != 3 ||
         isGrounded ||
-        isSlammed ||
-        blockedDirection != "" ||
         collision.otherCollider != heroCollider ||
         !collision.collider.CompareTag("Wall")) {
       return false;
     }
 
     // find which side of the Hero the solid wall contacted from using the contact normal
-    int wallSide = 0;
+    int wallSide = blockedDirection == "right" ? 1 : blockedDirection == "left" ? -1 : 0;
+    Vector2 wallContactPoint = Vector2.zero;
     for (int i = 0; i < collision.contactCount; i++) {
       ContactPoint2D contact = collision.GetContact(i);
-      Vector2 towardHero = (Vector2)heroCollider.bounds.center - contact.point;
       Vector2 normalTowardHero = contact.normal;
 
-      if (Vector2.Dot(normalTowardHero, towardHero) < 0f) {
-        normalTowardHero = -normalTowardHero;
+      if (wallSide == 0) {
+        Vector2 towardHero = (Vector2)heroCollider.bounds.center - contact.point;
+        if (Vector2.Dot(normalTowardHero, towardHero) < 0f) {
+          normalTowardHero = -normalTowardHero;
+        }
       }
 
       if (Mathf.Abs(normalTowardHero.x) >= 0.5f) {
-        wallSide = normalTowardHero.x < 0f ? 1 : -1;
+        if (wallSide == 0) {
+          wallSide = normalTowardHero.x < 0f ? 1 : -1;
+        }
+        wallContactPoint = contact.point;
         break;
       }
     }
@@ -2304,10 +2310,19 @@ public class Hero : MonoBehaviour {
       return false;
     }
 
-    if (isFacingLeft && wallSide > 0) {
+    bool isBackWallContact = isFacingLeft ? wallSide > 0 : wallSide < 0;
+    if (isBackWallContact && !isSlammed) {
       ResolveHurtWallSlam(wallSide);
-    } else {
+    } else if (!isBackWallContact && !isSlammed && blockedDirection == "") {
       FinishActionFromWallBump(wallSide);
+    }
+
+    float targetCenterX = wallContactPoint.x -
+      wallSide * (heroCollider.bounds.extents.x + Physics2D.defaultContactOffset);
+    float correctionX = targetCenterX - heroCollider.bounds.center.x;
+    if (wallSide * correctionX < 0f) {
+      body.position += Vector2.right * correctionX;
+      transform.position = body.position;
     }
 
     return true;
