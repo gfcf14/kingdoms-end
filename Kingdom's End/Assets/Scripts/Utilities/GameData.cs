@@ -40,8 +40,6 @@ public class GameData {
 
   public static float[] enemyEXPValues = {1, 2, 4, 5, 10, 20, 25, 30, 37.5f, 45, 50};
 
-  public static bool blewBarricade = false;
-
   public static Dictionary<string, List<Item>> vendorItems = new() {
     {"meadows-peddler", new List<Item> {
       new Item("basic-sword", 1),

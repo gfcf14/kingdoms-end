@@ -274,7 +274,7 @@ public class Hero : MonoBehaviour {
   [NonSerialized] public List<Item> items = new List<Item>();
   [NonSerialized] public List<Item> relicItems = new List<Item>();
 
-  public int tiredThreshold = 40;
+  public float tiredPercentageThreshold = 0.2f;
 
   private int maxShieldHP = 0;
   private float currentShieldHP = 0;
@@ -284,7 +284,6 @@ public class Hero : MonoBehaviour {
   // TODO: remove these variables and add a new dictionary when adding another shield sprite
   public int dummyShieldHP = 5;
   public float dummyShieldRecoverTime = 2000;
-  private GameObject arrowMask;
 
   private Vector2 transportLocation;
 
@@ -1308,7 +1307,7 @@ public class Hero : MonoBehaviour {
     anim.SetBool("horizontalCollision", horizontalCollision);
     anim.SetBool("isDropKicking", isDropKicking);
     anim.SetBool("isShootingPull", isShootingPull);
-    anim.SetBool("isTired", (float)currentHP / (float)maxHP <= 0.2f);
+    anim.SetBool("isTired", (float)currentHP / (float)maxHP <= tiredPercentageThreshold);
     anim.SetInteger("isHurt", isHurt);
     anim.SetInteger("isDead", isDead);
     anim.SetBool("isDefending", isDefending);

@@ -20,6 +20,7 @@ public class Constants {
   public static string[] consumableEffects = {"air-infusion", "dark-infusion", "earth-infusion", "fire-infusion", "ice-infusion", "light-infusion", "lightning-infusion", "speed-potion", "water-infusion"};
 
   public static string[] variableEnemies = { "luxhusk", "nomad", "wanderess" };
+  // TODO: add remaining fragmentable throwables (e.g. cheese wheel)
   public static string[] fragmentableThrowables = { "watermelon" };
   public static string[] fragmentableProjectiles = { "centaur-spear", "dyrgja-hatchet", "janissary-yatagan", "kitsune-kunai", "knight-dagger", "leprechaun-mushroom", "nomad-dagger", "pegasus-feather", "scarabhorn", "siren-feather", "skeleton-king-giant-bone", "skullguard-dagger", "sylphid-feather", "yukionna-kunai" };
   public static string[] nonBouncingThrowables = { "lance", "dagger", "kunai", "shuriken-4", "shuriken-6", "hatchet", "axe", "skeleton-king-giant-bone", "coconut", "honeydew", "watermelon" };
@@ -120,7 +121,6 @@ public class Constants {
     "yukionna-kunai",
     "zombie-bone"
   };
-  public static string[] smallRotatingThrowables = { "shuriken-4", "shuriken-6", "hatchet" };
   public static string[] nonSymmetricalThrowables = { "hatchet", "dagger" };
 
   // TODO: consider if magic medicines, infusions, etc. should also be included here
@@ -147,11 +147,7 @@ public class Constants {
   public static string[] enemyNonColliderNames = {"Enemy", "EnemyCollider", "Grounder"};
   public static string[] enemyThrowableBouncers = {"Hero", "Shield", "Weapon"};
   public static string[] proximityCheckNonColliderTags = {"Breakable", "Enemy", "Floor", "Wall", "Interactable", "Item"};
-  public static string[] droppableNonColliderNames = {"ProximityCheck", "ChestOpener", "Grounder"};
-  public static string[] droppableNonColliderTags = {"Enemy", "Hero"};
-
   public static string[] smallThrowables = {"dagger", "kunai", "shuriken-4", "shuriken-6"};
-  public static string[] angledThrowables = {"skeleton-king-giant-bone", "hatchet", "axe"};
   public static string[] rotatingThrowables = {"axe", "bluecap-rock", "hatchet", "redcap-rock", "skeleton-king-giant-bone", "shuriken-4", "shuriken-6"};
   public static string[] rotatingProjectiles = {"angel-blast", "archangel-blast", "archdemon-blast", "archeia-blast", "blob-ectoplasm", "cyclops-hillstone", "demon-blast", "dyrgja-hatchet", "fairy-blast", "fiendlord-blast", "flygmy-blast", "frostbird-orb", "golem-boulder", "luxhusk-ball", "mummy-rib", "neret-orb", "pishtaco-vertebra", "phoenix-orb", "pixie-fireball", "sandman-sandrock", "seraphim-blast", "skeleton-bone", "skelewing-orb", "thunderbird-orb", "troll-boulder", "vampire-blast"};
   public static string[] nonGroundableThrowables = {"skeleton-king-giant-bone", "axe", "bomb"};
@@ -164,6 +160,7 @@ public class Constants {
   // refers to enemies who are mostly grounded but by unique means can fly
   public static string[] aerialEnemies = {"shangsen", "vampire"};
   // refers to beast like enemies whose width is a lot bigger than their height
+  // TODO: consider if this is ever going to be needed again
   public static string[] longEnemies = {"bulgae", "bunyip", "canivernus", "centaur", "cusith", "dunestiff", "glupus", "hellhound", "hippocampus", "kelpie", "nightmare", "pegasus", "sugecapre", "unicorn"};
   // refers to very small enemies where regular cast lengths may not work correctly
   public static string[] smallEnemies = {"blob", "botarosa", "crone", "dwarf", "dyrgja", "elf", "fairy", "flygmy", "gnome", "imp", "kabouter", "leprechaun", "menehune", "mosswyn", "pixie", "scarabkin"};
@@ -195,12 +192,7 @@ public class Constants {
   public static string[] moneyItemKeys = {"money-20", "money-50", "money-100", "money-200", "money-500", "money-1000", "money-2000"};
   public static string[] rotateDirections = {"west", "east"};
   public static string[] fortressAreas = {"meadows-fortress"};
-
   public static string[] nonGradientAreas = {"hellscape", "skyway", "underground"};
-
-  // TODO: consider if this animation list would be necessary
-  public static string[] heroNonFallingAnimations = {"start-running-1", "stop-running-1"};
-
   public static string[] wanderableEnemies = {"champion", "charger", "exploder"};
 
   public static string[] nonBoundariedEnemies = {"ambusher", "bomber", "bouncer", "idler", "sentinel", "shooter"};
@@ -354,16 +346,11 @@ public class Constants {
   public static int maxItemNameLength = 20;
   public static int maxChatLineLength = 400;
   public static int maxItemDescriptionLength = 120;
-  public static int maxItemCount = 999;
 
   // indicates the maximum "whole" items the items container can visualize
   public static int maxItemContainerHeight = 13;
   public static int maxShopItemContainerHeight = 11;
 
-  // Marks the default mandatory additional width for the Action Canvas text container
-  public static int defaultActionTextContainerWidth = 76;
-  public static int actionTextContainerHeight = 75;
-  public static int actionTextHeight = 60;
   // TO TEST: change this value to 24 so each hour is a second (default value: 1440)
   public static int maxDayLength = 1440;
   public static float inclineSlope = 0.25f;
@@ -379,26 +366,17 @@ public class Constants {
 
   public static float minimumSoundPlayElapsedTime = 0.5f;
 
-  public static float defaultRoomHeight = 9;
-  public static float defaultRoomWidth = 16;
-
-  public static float sparkleDistanceRadius = 0.1f;
-
-  public static float fallThreshold = 0.3f;
+  // TODO: these two should define maximum camera bounds at some point. Consider if they're needed
+    public static float defaultRoomHeight = 9;
+    public static float defaultRoomWidth = 16;
   public static float yAirVelocityThreshold = -0.01f;
-  public static float yInclineVelocityThreshold = -0.1962f;
 
   public static float bomberReach = 5f;
 
   // ensures that each HP unit (until reaching 500) displays in 2 UI units
   public static int containerMultiplier = 2;
-
-  public static float defaultDroppableItemHeight = 0.8f;
   public static float minimunDroppableColliderRadius = 0.27f;
   public static float fragmentOffset = 0.1f;
-
-  public static float itemLossHeight = 0.6f;
-  public static float itemLossWidth = 3.6f;
 
   public static float inputThreshold = 0.01575f;
 
@@ -407,15 +385,8 @@ public class Constants {
   public static float enemyBombWidth = 0.8f;
   public static float enemyEdgeforwardOffset = 0.1f;
 
-  public static float defaultPlayerJumpHeight = 8f;
-  public static float defaultPlayerMovementFriction = 0;
-  public static float defaultPlayerMovementSpeed = 1;
-
   public static int infoCanvasRightAlignOffset = 30;
-
   public static int relicSparkleLimit = 6;
-  public static int sparkleRelativeMin = 500;
-  public static int sparkleRelativeMax = 601;
 
   public static Vector2 frozenSpriteOffset = new(0, 1.17f);
 

@@ -64,10 +64,7 @@ public class AirEdgeCheck : MonoBehaviour {
 
     if (!overlapsFloor || !overlapsWall) {
       // A Floor callback may arrive before its Wall callback. While rising, wait for that second contact.
-      if (floorContact &&
-          hero.isJumping &&
-          !hero.isFalling &&
-          hero.body.linearVelocity.y > Constants.yAirVelocityThreshold) {
+      if (floorContact && hero.isJumping && !hero.isFalling && hero.body.linearVelocity.y > Constants.yAirVelocityThreshold) {
         return;
       }
 

@@ -36,7 +36,6 @@ public class Colors
   public static Color effect = new Color(0, 192f / 255f, 1);
   public static Color ailment = new Color(0.75f, 0.25f, 1);
   public static Color normalUI = new Color(1, 1, 1, 1);
-  public static Color transparent = new Color(0, 0, 0, 0);
 
   public static Dictionary<string, Color> vaseColors = new() {
     {"gold", new Color(1, 1, 0.5f)},
