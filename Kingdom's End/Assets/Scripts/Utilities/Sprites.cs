@@ -408,6 +408,7 @@ public class Sprites {
   public static Dictionary<string, Sprite> throwableSprites = new() {
     {"axe", Resources.Load<Sprite>("Sprites/axe")},
     {"bomb", bombSprites[0]},
+    {"cheese-wheel", droppableImages[215]},
     {"coconut", droppableImages[204]},
     {"hatchet", Resources.Load<Sprite>("Sprites/hatchet")},
     {"honeydew", droppableImages[205]},

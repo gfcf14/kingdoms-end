@@ -21,9 +21,9 @@ public class Constants {
 
   public static string[] variableEnemies = { "luxhusk", "nomad", "wanderess" };
   // TODO: add remaining fragmentable throwables (e.g. cheese wheel)
-  public static string[] fragmentableThrowables = { "watermelon" };
+  public static string[] fragmentableThrowables = { "cheese-wheel", "watermelon" };
   public static string[] fragmentableProjectiles = { "centaur-spear", "dyrgja-hatchet", "janissary-yatagan", "kitsune-kunai", "knight-dagger", "leprechaun-mushroom", "nomad-dagger", "pegasus-feather", "scarabhorn", "siren-feather", "skeleton-king-giant-bone", "skullguard-dagger", "sylphid-feather", "yukionna-kunai" };
-  public static string[] nonBouncingThrowables = { "lance", "dagger", "kunai", "shuriken-4", "shuriken-6", "hatchet", "axe", "skeleton-king-giant-bone", "coconut", "honeydew", "watermelon" };
+  public static string[] nonBouncingThrowables = { "lance", "dagger", "kunai", "shuriken-4", "shuriken-6", "hatchet", "axe", "skeleton-king-giant-bone", "coconut", "honeydew", "watermelon", "cheese-wheel" };
   public static string[] nonBouncingProjectiles = {
     "angel-blast",
     "archangel-blast",
